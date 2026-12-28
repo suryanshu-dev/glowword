@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { ANSWERS, isWord, judge, pickWord } from '../src/game.js'
+import { ANSWERS, isWord, judge, pickHint, pickWord } from '../src/game.js'
 
 test('marks letters, counting repeated letters once each', () => {
   for (const [guess, answer, want] of [
@@ -19,4 +19,9 @@ test('does not repeat a word until all have been used', () => {
   for (let i = 0; i < ANSWERS.length; i++) seen.push(pickWord(seen))
   assert.equal(new Set(seen).size, ANSWERS.length)
   assert.ok(isWord(pickWord(seen)))
+})
+test('hints give only places not lit or given yet', () => {
+  for (let i = 0; i < 50; i++) assert.ok([1, 3].includes(pickHint(['chase'], [], 'crane')))
+  assert.equal(pickHint(['chase'], [1], 'crane'), 3)
+  assert.equal(pickHint(['chase'], [1, 3], 'crane'), -1)
 })

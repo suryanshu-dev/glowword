@@ -1,6 +1,6 @@
 # Glowword
 
-Find the hidden five-letter word in six guesses. A letter lights up fully in the right place, gets a glowing ring if it belongs elsewhere, and turns burnt black if it is not in the word. Play as often as you like.
+Find the hidden five-letter word in six guesses. A letter lights up fully in the right place, gets a glowing ring if it belongs elsewhere, and turns burnt black if it is not in the word. Tap any spot in the row to type there. Each word allows two hints, and you can give up to see the answer. Play as often as you like.
 
 The whole game is one file: `docs/index.html`. It needs no server or internet.
 

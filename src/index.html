@@ -17,7 +17,9 @@
 </header>
 <main>
 <div id="top">
+<button id="hint" class="plank" type="button">Hint</button>
 <div id="worm" aria-hidden="true"><i class="lamp" style="--i:0"></i><i class="lamp" style="--i:1"></i><i class="lamp" style="--i:2"></i><i class="lamp" style="--i:3"></i><i class="lamp" style="--i:4"></i><i class="tips"></i></div>
+<button id="quit" class="plank" type="button">Give up</button>
 <p id="streak"></p>
 </div>
 <div id="play"><div id="board" aria-label="Your guesses"></div><p id="note" role="status"></p></div>
@@ -31,6 +33,7 @@
 <li><span class="cell full m1">L</span>Glowing ring: in the word, but somewhere else.</li>
 <li><span class="cell full m0">O</span>Burnt: not in the word.</li>
 </ul>
+<p>Tap any spot in the row to put a letter there. Stuck? You get two hints for each word.</p>
 <p>Light the whole glow-worm to win. There is always another word.</p>
 <form method="dialog"><button class="main">Play</button></form>
 </dialog>
