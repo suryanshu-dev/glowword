@@ -121,7 +121,8 @@ addEventListener('keydown', e => {
 })
 const mute = $('mute'), label = () => { mute.setAttribute('aria-pressed', sound.quiet); mute.classList.toggle('off', sound.quiet) }
 mute.onclick = () => { sound.toggle(); label(); sound.key(); mute.blur() }
+$('help').querySelector('form').onsubmit = () => document.activeElement?.blur()
 $('ask').onclick = () => $('help').showModal()
-$('help').addEventListener('close', () => $('ask').blur())
+$('help').addEventListener('close', () => document.activeElement?.blur()) // so Enter submits a guess straight away
 label(); fireflies($('night'), calm); begin()
 if (!state.seen.length && !state.rows.length) $('help').showModal()
