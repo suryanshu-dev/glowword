@@ -1,0 +1,22 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { ANSWERS, isWord, judge, pickWord } from '../src/game.js'
+
+test('marks letters, counting repeated letters once each', () => {
+  for (const [guess, answer, want] of [
+    ['crane', 'crane', '22222'], ['pound', 'crisp', '10000'], ['speed', 'abide', '00101'], ['erase', 'speed', '10011'],
+    ['llama', 'hello', '11000'], ['allow', 'hello', '01210'], ['geese', 'eagle', '11002'], ['sleep', 'steep', '20222'],
+  ]) assert.equal(judge(guess, answer).join(''), want, `${guess} / ${answer}`)
+})
+test('answers are clean five-letter words and valid guesses', () => {
+  assert.ok(ANSWERS.length > 800)
+  assert.equal(new Set(ANSWERS).size, ANSWERS.length)
+  for (const w of ANSWERS) assert.ok(/^[a-z]{5}$/.test(w) && isWord(w), w)
+  assert.ok(isWord('crane') && isWord('birds') && !isWord('zzzzz') && !isWord('cat'))
+})
+test('does not repeat a word until all have been used', () => {
+  const seen = []
+  for (let i = 0; i < ANSWERS.length; i++) seen.push(pickWord(seen))
+  assert.equal(new Set(seen).size, ANSWERS.length)
+  assert.ok(isWord(pickWord(seen)))
+})

@@ -1,0 +1,17 @@
+{
+  "name": "glowword",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "words": "node scripts/build-words.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@fontsource/vollkorn": "^6.0.1",
+    "an-array-of-english-words": "^2.0.0",
+    "esbuild": "^0.28.2",
+    "wordlist-english": "^1.2.1"
+  }
+}
