@@ -31,15 +31,15 @@ for (const line of ['qwertyuiop', 'asdfghjkl', '>zxcvbnm<']) {
   const row = el('div', 'keys')
   for (const k of line) {
     const b = button(k === '>' ? 'Enter' : k === '<' ? '' : k, k === '>' ? 'key wide' : k === '<' ? 'key wide back' : 'key', () => { press(k === '>' ? 'Enter' : k === '<' ? 'Backspace' : k); b.blur() })
-    if (k === '<') { b.setAttribute('aria-label', 'Delete'); b.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11v14H9l-6-7Zm3.5 4.5 5 5m0-5-5 5"/></svg>' }
+    if (k === '<') { b.setAttribute('aria-label', 'Delete'); b.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11v14H9l-6-7Zm3.5 4.5 5 5m0-5-5 5"/></svg>' }
     if (/[a-z]/.test(k)) keys[k] = b
     row.append(b)
   }
   $('keyboard').append(row)
 }
 
-// The glow-worm lights a segment for every place in the word already found.
-const lamps = [...document.querySelectorAll('#worm .lamp')]
+// A thread lights for every place in the word already found.
+const lamps = [...document.querySelectorAll('#threads .lamp')]
 const light = () => { const lit = found(state.rows, state.word); lamps.forEach((l, i) => l.classList.toggle('lit', lit.has(i))) }
 
 // Given letters show faintly in the current row until they are lit; you still type the whole word.
@@ -141,7 +141,7 @@ function finish(won, tries, word) {
   state.wins.forEach((n, i) => { const b = el('li', won && i === tries - 1 ? 'now' : '', el('span', '', String(i + 1)), el('i'), el('span', '', String(n))); b.style.setProperty('--n', n / most); b.setAttribute('aria-label', `${n} solved in ${i + 1}`); bars.append(b) })
   const next = button('New word', 'main', () => { begin(); $('live').textContent = 'New word' })
   $('done').replaceChildren(
-    el('h2', '', won ? ['Pure luck!', 'Dazzling!', 'Brilliant!', 'Glowing!', 'Nice one!', 'Just in time!'][tries - 1] : 'Lights out'),
+    el('h2', '', won ? ['Pure luck', 'Dazzling', 'Brilliant', 'Well lit', 'Nicely done', 'Just in time'][tries - 1] : 'Lights out'),
     el('p', '', won ? `You found ${word.toUpperCase()} in ${tries === 1 ? 'one guess' : `${tries} guesses`}${state.hints.length ? ` with ${state.hints.length === 1 ? 'a hint' : `${state.hints.length} hints`}` : ''}.` : `The word was ${word.toUpperCase()}.`),
     el('p', 'dim', `${games} played, ${Math.round((games - state.lost) / games * 100)}% found, best run ${state.best}`), bars, next)
   $('streak').textContent = state.streak ? `${state.streak} in a row` : ''
