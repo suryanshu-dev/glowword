@@ -1,4 +1,4 @@
-import { HINTS, SIZE, TRIES, found, isWord, judge, pickHint, pickWord } from './game.js'
+import { HINTS, SIZE, TRIES, found, ignored, isWord, judge, pickHint, pickWord } from './game.js'
 import { fireflies } from './night.js'
 import { sound } from './sound.js'
 import './style.css'
@@ -44,7 +44,7 @@ const light = () => { const lit = found(state.rows, state.word); lamps.forEach((
 
 // Given letters show faintly in the current row until they are lit; you still type the whole word.
 function ghosts() {
-  const lit = found(state.rows, state.word), left = HINTS - state.hints.length
+  const lit = found(state.rows, state.word), left = Math.max(0, HINTS - state.hints.length)
   cells.forEach((row, r) => row.forEach((n, c) => { if (r === state.rows.length && state.hints.includes(c) && !lit.has(c)) n.dataset.tip = state.word[c]; else delete n.dataset.tip }))
   $('hint').replaceChildren('Hint', el('b', '', String(left))); $('hint').setAttribute('aria-label', `Hint, ${left} left`); $('hint').disabled = !left
 }
@@ -115,8 +115,9 @@ function score(won) {
 
 async function submit() {
   const r = state.rows.length, row = cells[r][0].parentNode, guess = typed.join('')
-  if (guess.length < SIZE || !isWord(guess)) {
-    say(guess.length < SIZE ? 'Five letters, please' : 'I don’t know that word'); sound.no()
+  const clue = guess.length === SIZE && isWord(guess) && ignored(guess, state.rows, state.word)
+  if (guess.length < SIZE || !isWord(guess) || clue) {
+    say(guess.length < SIZE ? 'Five letters, please' : !clue ? 'I don’t know that word' : clue.place < 0 ? `Your guess needs ${clue.letter.toUpperCase()}` : `Letter ${clue.place + 1} must be ${clue.letter.toUpperCase()}`); sound.no()
     row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake'); return
   }
   busy = true

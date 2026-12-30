@@ -2,7 +2,7 @@ import words from './words.json' with { type: 'json' }
 
 export const SIZE = 5
 export const TRIES = 6
-export const HINTS = 2
+export const HINTS = 1
 export const ANSWERS = words.answers.match(/.{5}/g)
 const allowed = new Set([...ANSWERS, ...words.guesses.match(/.{5}/g)])
 export const isWord = w => allowed.has(w)
@@ -16,6 +16,17 @@ export function judge(guess, answer) {
 
 // Places already lit by earlier guesses.
 export const found = (rows, answer) => new Set(rows.flatMap(g => judge(g, answer).flatMap((m, i) => m === 2 ? [i] : [])))
+
+// The first clue a guess ignores: a lit letter moved (with its place) or a ringed one left out (place -1).
+export function ignored(guess, rows, answer) {
+  for (const i of [...found(rows, answer)].sort()) if (guess[i] !== answer[i]) return { letter: answer[i], place: i }
+  const count = (w, l) => w.filter(x => x === l).length
+  for (const g of rows) {
+    const marks = judge(g, answer), good = [...g].filter((_, i) => marks[i])
+    for (const l of good) if (count([...guess], l) < count(good, l)) return { letter: l, place: -1 }
+  }
+  return null
+}
 
 // Picks a place to give away: one not lit and not given before, or -1.
 export function pickHint(rows, given, answer, random = Math.random) {
